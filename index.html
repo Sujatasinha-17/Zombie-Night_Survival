@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Zombie Night Survival</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050505">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Share+Tech+Mono&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- ================= HOME SCREEN ================= -->
+        <section id="screen-home" class="screen active">
+            <div class="vignette"></div>
+            <div class="scanlines"></div>
+            <div class="home-content">
+                <h1 class="game-logo">ZOMBIE<span>NIGHT</span>SURVIVAL</h1>
+                <p class="tagline">the dead don't sleep. neither will you.</p>
+
+                <div class="menu-stack">
+                    <button id="btn-play" class="btn btn-primary">▶ Play</button>
+                    <button id="btn-instructions" class="btn">Instructions</button>
+                    <button id="btn-settings" class="btn">Settings</button>
+                    <div class="highscore-pill">🏆 High Score: <span id="home-highscore">0</span></div>
+                </div>
+
+                <div class="coins-pill">💰 <span id="home-coins">0</span></div>
+            </div>
+
+            <div class="footer"> Zombie Night Survival © 2026 · Built with❤️by Sujata</div>
+        </section>
+
+
+        <!-- ================= INSTRUCTIONS MODAL ================= -->
+        <section id="screen-instructions" class="screen modal-screen">
+            <div class="panel">
+                <h2>Instructions</h2>
+                <div class="instructions-grid">
+                    <div><strong>WASD / Arrows</strong><span>Move</span></div>
+                    <div><strong>Mouse</strong><span>Aim</span></div>
+                    <div><strong>Left Click</strong><span>Shoot</span></div>
+                    <div><strong>R</strong><span>Reload</span></div>
+                    <div><strong>P / Esc</strong><span>Pause</span></div>
+                    <div><strong>Mobile</strong><span>Joystick + Buttons</span></div>
+                </div>
+                <p class="hint">Survive endless zombie waves. Kill zombies for coins &amp; score. Collect power-ups. Unlock new characters &amp; weapons with coins.</p>
+                <button class="btn btn-primary btn-close">Got it</button>
+            </div>
+        </section>
+
+        <!-- ================= SETTINGS MODAL ================= -->
+        <section id="screen-settings" class="screen modal-screen">
+            <div class="panel">
+                <h2>Settings</h2>
+                <div class="settings-row">
+                    <span>Sound</span>
+                    <button id="btn-toggle-sound" class="btn btn-toggle">ON</button>
+                </div>
+                <div class="settings-row">
+                    <span>Reset Progress</span>
+                    <button id="btn-reset-progress" class="btn btn-danger">Reset</button>
+                </div>
+                <button class="btn btn-primary btn-close">Close</button>
+            </div>
+        </section>
+
+        <!-- ================= SELECT SCREEN ================= -->
+        <section id="screen-select" class="screen">
+            <div class="select-header">
+                <h2>Choose Your Loadout</h2>
+                <div class="coins-pill">💰 <span id="select-coins">0</span></div>
+            </div>
+
+            <div class="select-body">
+                <div class="select-block">
+                    <h3>Character</h3>
+                    <div id="character-list" class="item-grid"></div>
+                </div>
+                <div class="select-block">
+                    <h3>Weapon</h3>
+                    <div id="weapon-list" class="item-grid"></div>
+                </div>
+            </div>
+
+            <div class="select-footer">
+                <button id="btn-back-home" class="btn">← Back</button>
+                <button id="btn-start-game" class="btn btn-primary">Start Game ▶</button>
+            </div>
+        </section>
+
+        <!-- ================= GAMEPLAY SCREEN ================= -->
+        <section id="screen-game" class="screen">
+            <canvas id="game-canvas"></canvas>
+
+            <div id="hud">
+                <div class="hud-top">
+                    <div class="hud-chip health-chip">
+                        ❤️
+                        <div class="bar-track">
+                            <div id="health-bar" class="bar-fill health"></div>
+                        </div>
+                    </div>
+                    <div class="hud-chip">🌊 Wave <span id="hud-wave">1</span></div>
+                    <div class="hud-chip">🧟 <span id="hud-zombies">0</span></div>
+                    <div class="hud-chip">🏆 <span id="hud-score">0</span></div>
+                    <div class="hud-chip">💰 <span id="hud-coins">0</span></div>
+                    <button id="btn-pause" class="hud-chip hud-btn">⏸️</button>
+                </div>
+
+                <div class="hud-bottom-left">
+                    <div class="ammo-chip">🔫 <span id="hud-ammo">0</span>/<span id="hud-reserve">0</span></div>
+                    <div id="reload-indicator" class="reload-indicator hidden">RELOADING…</div>
+                </div>
+            </div>
+
+            <!-- Mobile Controls -->
+            <div id="mobile-controls">
+                <div id="joystick-zone" class="joystick-zone">
+                    <div id="joystick-base" class="joystick-base">
+                        <div id="joystick-knob" class="joystick-knob"></div>
+                    </div>
+                </div>
+                <div class="mobile-action-buttons">
+                    <button id="btn-mobile-reload" class="mbtn">⟳</button>
+                    <button id="btn-mobile-shoot" class="mbtn mbtn-shoot">🔫</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAUSE OVERLAY ================= -->
+        <section id="screen-pause" class="screen modal-screen">
+            <div class="panel">
+                <h2>Paused</h2>
+                <button id="btn-resume" class="btn btn-primary">Resume</button>
+                <button id="btn-toggle-sound-pause" class="btn">Sound: ON</button>
+                <button id="btn-pause-mainmenu" class="btn btn-danger">Main Menu</button>
+            </div>
+        </section>
+
+        <!-- ================= GAME OVER SCREEN ================= -->
+        <section id="screen-gameover" class="screen">
+            <div class="vignette blood"></div>
+            <div class="gameover-content">
+                <h1 class="gameover-title">YOU DIED</h1>
+                <div class="stats-card">
+                    <div class="stat-row"><span>Score</span><strong id="go-score">0</strong></div>
+                    <div class="stat-row"><span>Zombies Killed</span><strong id="go-kills">0</strong></div>
+                    <div class="stat-row"><span>Coins Collected</span><strong id="go-coins">0</strong></div>
+                    <div class="stat-row"><span>Wave Reached</span><strong id="go-wave">0</strong></div>
+                    <div class="stat-row highlight"><span>Best Score</span><strong id="go-best">0</strong></div>
+                </div>
+                <div class="menu-stack">
+                    <button id="btn-restart" class="btn btn-primary">↻ Restart</button>
+                    <button id="btn-gameover-menu" class="btn">Main Menu</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/weapon.js"></script>
+    <script src="js/bullet.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/zombie.js"></script>
+    <script src="js/powerups.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/score.js"></script>
+    <script src="js/waves.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/mobileControls.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").then(() => console.log("PWA Service Worker registered")).catch(error => console.error("Service Worker error:", error));
+            });
+        }
+    </script>
+</body>
+
+</html>
